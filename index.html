@@ -582,35 +582,59 @@ function fairyAvatarSVG(r,preview={},part='all'){
     <linearGradient id="gWeapon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${weaponA}"/><stop offset="1" stop-color="${weaponB}"/></linearGradient>
     <linearGradient id="gBack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${backA}"/><stop offset="1" stop-color="${backB}"/></linearGradient>
     <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3b2"/><stop offset="1" stop-color="#c7842c"/></linearGradient>
+    <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefb"/><stop offset="1" stop-color="#efe3d7"/></linearGradient>
     <linearGradient id="gBag" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bf8a59"/><stop offset="1" stop-color="#7b4d35"/></linearGradient>
-    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4b3466" flood-opacity=".28"/></filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4b3466" flood-opacity=".25"/></filter>
   </defs>`;
+
   let backMarkup='';
-  if(back.id==='back1') backMarkup=`<path d="M123 185Q82 174 57 199Q66 266 123 290Q181 267 190 199Q165 175 123 185Z" fill="url(#gBack)" stroke="#78415b" stroke-width="3" opacity=".95"/>`;
-  else if(back.id!=='back0') backMarkup=`<g opacity=".97"><path d="M89 186Q42 169 28 217Q35 255 83 263Q106 234 104 202Z" fill="url(#gBack)" stroke="#7760a9" stroke-width="3"/><path d="M157 186Q204 169 218 217Q211 255 163 263Q140 234 142 202Z" fill="url(#gBack)" stroke="#7760a9" stroke-width="3"/>${back.id==='back2'?'<path d="M48 212Q70 201 92 212M154 212Q176 201 198 212" stroke="#fff6cf" stroke-width="4" fill="none" opacity=".7"/>':''}</g>`;
+  if(back.id==='back1'){
+    backMarkup=`<g filter="url(#shadow)" opacity=".98"><path d="M123 176Q88 176 58 198Q69 250 123 284Q177 250 188 198Q158 176 123 176Z" fill="url(#gBack)" stroke="#7d5877" stroke-width="3"/><path d="M123 176Q123 228 123 283" stroke="#fff6d8" stroke-width="4" opacity=".55"/><circle cx="123" cy="191" r="9" fill="url(#gGold)" stroke="#9b6a31" stroke-width="2"/></g>`;
+  } else if(back.id!=='back0'){
+    backMarkup=`<g filter="url(#shadow)" opacity=".98">
+      <path d="M92 190Q47 173 31 215Q43 251 85 263Q105 232 104 202Z" fill="url(#gBack)" stroke="#7760a9" stroke-width="3"/>
+      <path d="M154 190Q199 173 215 215Q203 251 161 263Q141 232 142 202Z" fill="url(#gBack)" stroke="#7760a9" stroke-width="3"/>
+      <path d="M82 204Q67 214 58 234Q75 233 94 220" stroke="#fff8df" stroke-width="4" fill="none" opacity=".7"/>
+      <path d="M164 204Q179 214 188 234Q171 233 152 220" stroke="#fff8df" stroke-width="4" fill="none" opacity=".7"/>
+      ${back.id==='back2'?`<polygon points="${fairyStar(71,222,10)}" fill="#fff4c4" opacity=".95"/><polygon points="${fairyStar(175,222,10)}" fill="#fff4c4" opacity=".95"/>`:''}
+    </g>`;
+  }
+
   let clothMarkup = female
-    ? `<path d="M76 190Q121 164 171 189L172 248Q153 271 123 277Q93 271 74 248Z" fill="url(#gCloth)" stroke="#6c4b63" stroke-width="3"/>
-       <path d="M80 236Q121 219 166 236" stroke="#fff3cd" stroke-width="4" fill="none" opacity=".65"/>
-       <path d="M85 250Q123 233 161 250L161 270Q123 284 85 270Z" fill="#fff8fb" opacity=".95" stroke="#d5bfd2" stroke-width="2"/>`
-    : `<path d="M76 188Q121 160 171 188L168 247Q144 262 123 262Q102 262 78 247Z" fill="url(#gCloth)" stroke="#6c4b63" stroke-width="3"/>
-       <path d="M87 202Q123 181 159 202" stroke="#fff4cc" stroke-width="4" fill="none" opacity=".6"/>
-       <rect x="107" y="226" width="32" height="18" rx="6" fill="url(#gGold)" stroke="#7b5235" stroke-width="2"/>`;
-  if(cloth.id==='cloth1') clothMarkup += `<path d="M95 188L123 171 150 188 145 213 123 226 101 213Z" fill="#f7fbff" stroke="#90a1c8" stroke-width="2.5"/>`;
-  else if(cloth.id==='cloth2') clothMarkup += `<polygon points="${fairyStar(123,206,15)}" fill="url(#gGold)" stroke="#a66b2f" stroke-width="2"/><path d="M98 244Q123 232 148 244" stroke="#fff1b2" stroke-width="3" fill="none"/>`;
-  else if(cloth.id==='cloth3') clothMarkup += `<path d="M95 196Q123 177 151 196" stroke="#fff0f8" stroke-width="4" fill="none"/><circle cx="123" cy="209" r="8" fill="#fff2a8" stroke="#ca7d35" stroke-width="2"/>`;
-  else if(cloth.id==='cloth4') clothMarkup += `<path d="M100 206Q115 189 123 206Q132 189 147 206Q139 222 123 228Q107 222 100 206Z" fill="#ecffd7" stroke="#5c9b77" stroke-width="2.2"/>`;
-  else clothMarkup += `<path d="M96 243Q123 231 150 243" stroke="#fff4bd" stroke-width="3" fill="none"/>`;
+   ? `<g filter="url(#shadow)"><path d="M74 188Q122 161 170 189L169 244Q145 271 123 276Q101 271 77 244Z" fill="url(#gCloth)" stroke="#6d5570" stroke-width="3"/>
+      <path d="M83 194Q102 177 123 186Q144 177 163 194L159 214Q142 228 123 228Q104 228 87 214Z" fill="url(#gCream)" stroke="#dac9bb" stroke-width="2"/>
+      <path d="M83 246Q123 229 163 246L161 267Q123 283 85 267Z" fill="#fff9fd" stroke="#d9bfd0" stroke-width="2"/>
+      <path d="M95 215Q108 203 123 213Q138 203 151 215" stroke="#ffefc6" stroke-width="4" fill="none" opacity=".8"/></g>`
+   : `<g filter="url(#shadow)"><path d="M76 187Q123 159 170 188L167 246Q146 264 123 264Q100 264 79 246Z" fill="url(#gCloth)" stroke="#6d5570" stroke-width="3"/>
+      <path d="M88 193Q105 179 123 186Q141 179 158 193L154 215Q140 226 123 226Q106 226 92 215Z" fill="url(#gCream)" stroke="#dac9bb" stroke-width="2"/>
+      <rect x="104" y="224" width="38" height="21" rx="8" fill="url(#gGold)" stroke="#8b5b32" stroke-width="2"/>
+      <rect x="118" y="224" width="10" height="21" rx="4" fill="#b17833" opacity=".55"/></g>`;
+
+  if(cloth.id==='cloth1') clothMarkup += `<g><path d="M97 188L123 170 149 188 144 214 123 226 102 214Z" fill="#eef8ff" stroke="#88a8cc" stroke-width="2.4"/><circle cx="123" cy="198" r="7" fill="#68c6ff" stroke="#6f84a6" stroke-width="2"/></g>`;
+  else if(cloth.id==='cloth2') clothMarkup += `<g><polygon points="${fairyStar(123,205,17)}" fill="url(#gGold)" stroke="#a66b2f" stroke-width="2"/><path d="M99 240Q123 228 147 240" stroke="#fff2b4" stroke-width="4" fill="none"/></g>`;
+  else if(cloth.id==='cloth3') clothMarkup += `<g><path d="M92 194Q123 173 154 194" stroke="#fff0f8" stroke-width="5" fill="none"/><circle cx="123" cy="206" r="8" fill="#fff2a8" stroke="#ca7d35" stroke-width="2"/><path d="M103 246Q123 239 143 246" stroke="#ffd3e4" stroke-width="4" fill="none"/></g>`;
+  else if(cloth.id==='cloth4') clothMarkup += `<g><path d="M101 205Q114 188 123 204Q132 188 145 205Q137 221 123 228Q109 221 101 205Z" fill="#e8ffd9" stroke="#5c9b77" stroke-width="2.2"/><circle cx="123" cy="243" r="7" fill="#a8f5d4" stroke="#5c9b77" stroke-width="2"/></g>`;
+  else clothMarkup += `<path d="M98 241Q123 232 148 241" stroke="#fff3bf" stroke-width="4" fill="none"/>`;
+
   let hatMarkup='';
-  if(hat.id==='hat1') hatMarkup=`<path d="M63 72Q93 39 123 39Q153 39 183 72L175 106Q123 88 71 106Z" fill="url(#gHat)" stroke="#7d5737" stroke-width="3"/><path d="M65 104Q123 84 181 104L172 116Q123 104 74 116Z" fill="url(#gGold)" stroke="#8a5c33" stroke-width="2.2"/><circle cx="94" cy="91" r="17" fill="#74c7ff" stroke="#8a5c33" stroke-width="3"/><circle cx="152" cy="91" r="17" fill="#74c7ff" stroke="#8a5c33" stroke-width="3"/>`;
-  else if(hat.id==='hat2') hatMarkup=`<path d="M45 107Q82 75 89 44Q96 18 122 12Q155 13 173 41Q181 61 180 77Q196 84 203 96Q163 112 123 113Q82 113 43 97Z" fill="url(#gHat)" stroke="#6b4ea0" stroke-width="3"/><path d="M69 87Q123 69 177 87" stroke="#ffebaa" stroke-width="5" fill="none"/><polygon points="${fairyStar(154,82,21)}" fill="url(#gGold)" stroke="#b27031" stroke-width="2"/>`;
-  else if(hat.id==='hat3'||hat.id==='hat4') hatMarkup=`<path d="M70 73L84 47 102 65 123 35 144 65 162 47 176 73Q123 57 70 73Z" fill="url(#gGold)" stroke="#c88931" stroke-width="3"/><path d="M74 79Q123 66 172 79" stroke="#fff1ba" stroke-width="4" fill="none"/>${hat.id==='hat4'?'<polygon points="'+fairyStar(123,62,12)+'" fill="#7dd8ff" stroke="#8a5c33" stroke-width="1.8"/>':'<circle cx="123" cy="62" r="9" fill="#ff9ec8" stroke="#8a5c33" stroke-width="1.8"/>'}`;
-  const bag = `<g filter="url(#shadow)"><rect x="74" y="222" width="45" height="34" rx="10" fill="url(#gBag)" stroke="#74432c" stroke-width="2.4"/><circle cx="96" cy="240" r="8" fill="url(#gGold)" stroke="#8a5b33" stroke-width="2"/></g>`;
-  let armWeapon=`<g stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"><path d="M163 193Q186 194 192 219Q190 240 172 241Q164 223 154 212Z" fill="#ffe4d3" stroke="#d59a7d" stroke-width="2.4"/>`;
-  if(weapon.id==='weapon2'||weapon.id==='weapon3') armWeapon += `<rect x="183" y="152" width="11" height="70" rx="6" fill="#8a5f45" stroke="#6e4734" stroke-width="2"/><rect x="176" y="210" width="25" height="11" rx="5" fill="url(#gGold)" stroke="#8a5b33" stroke-width="2"/>${weapon.id==='weapon3'?`<path d="M188 149C166 125 179 109 188 118C197 109 210 125 188 149Z" fill="url(#gWeapon)" stroke="#c7649b" stroke-width="2.2"/>`:`<polygon points="${fairyStar(188,140,19)}" fill="url(#gGold)" stroke="#b9772e" stroke-width="2"/><circle cx="188" cy="140" r="7" fill="#7dddff"/>`}`;
-  else armWeapon += `<rect x="182" y="152" width="12" height="80" rx="6" fill="#986742" stroke="#6c4932" stroke-width="2"/><path d="M177 152L188 125 199 152Z" fill="url(#gWeapon)" stroke="#73536d" stroke-width="2.4"/><rect x="174" y="196" width="28" height="10" rx="5" fill="url(#gGold)" stroke="#8a5b33" stroke-width="2"/>`;
+  if(hat.id==='hat1') hatMarkup=`<g filter="url(#shadow)"><path d="M62 74Q93 40 123 40Q153 40 184 74L173 105Q123 90 73 105Z" fill="url(#gHat)" stroke="#7d5737" stroke-width="3"/><path d="M66 104Q123 87 180 104L171 116Q123 108 75 116Z" fill="url(#gGold)" stroke="#8a5c33" stroke-width="2.2"/><circle cx="95" cy="89" r="18" fill="#84cfff" stroke="#8a5c33" stroke-width="3"/><circle cx="151" cy="89" r="18" fill="#84cfff" stroke="#8a5c33" stroke-width="3"/></g>`;
+  else if(hat.id==='hat2') hatMarkup=`<g filter="url(#shadow)"><path d="M44 108Q82 76 90 46Q98 20 123 14Q155 14 173 42Q180 60 180 77Q195 84 204 96Q164 112 123 114Q82 114 42 97Z" fill="url(#gHat)" stroke="#6b4ea0" stroke-width="3"/><path d="M68 87Q123 69 178 87" stroke="#ffebaa" stroke-width="5" fill="none"/><polygon points="${fairyStar(153,82,21)}" fill="url(#gGold)" stroke="#b27031" stroke-width="2"/><path d="M155 96q11 6 20 0" stroke="#ffb8cf" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  else if(hat.id==='hat3'||hat.id==='hat4') hatMarkup=`<g filter="url(#shadow)"><path d="M70 73L84 47 102 65 123 35 144 65 162 47 176 73Q123 57 70 73Z" fill="url(#gGold)" stroke="#c88931" stroke-width="3"/><path d="M74 79Q123 66 172 79" stroke="#fff1ba" stroke-width="4" fill="none"/>${hat.id==='hat4'?`<polygon points="${fairyStar(123,62,12)}" fill="#7dd8ff" stroke="#8a5c33" stroke-width="1.8"/>`:`<circle cx="123" cy="62" r="9" fill="#ff9ec8" stroke="#8a5c33" stroke-width="1.8"/>`}</g>`;
+
+  const bag = `<g filter="url(#shadow)"><rect x="75" y="223" width="46" height="35" rx="12" fill="url(#gBag)" stroke="#74432c" stroke-width="2.4"/><path d="M84 225q13-11 27 0" stroke="#e6c39d" stroke-width="3" fill="none"/><polygon points="${fairyStar(98,241,8)}" fill="url(#gGold)" stroke="#8a5b33" stroke-width="1.7"/></g>`;
+
+  let armWeapon=`<g stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"><path d="M162 193Q185 194 191 219Q188 240 171 241Q163 223 154 212Z" fill="#ffe4d3" stroke="#d59a7d" stroke-width="2.4"/>`;
+  if(weapon.id==='weapon2'){
+    armWeapon += `<rect x="183" y="155" width="10" height="67" rx="6" fill="#9a6c49" stroke="#6e4734" stroke-width="2"/><rect x="176" y="208" width="24" height="10" rx="5" fill="url(#gGold)" stroke="#8a5b33" stroke-width="2"/><circle cx="188" cy="142" r="16" fill="#fff2b4" stroke="#b9772e" stroke-width="2"/><polygon points="${fairyStar(188,142,15)}" fill="url(#gWeapon)" stroke="#8f61c6" stroke-width="2"/><circle cx="188" cy="142" r="5" fill="#7dddff"/>`;
+  } else if(weapon.id==='weapon3'){
+    armWeapon += `<rect x="183" y="156" width="10" height="70" rx="6" fill="#9a6c49" stroke="#6e4734" stroke-width="2"/><rect x="176" y="209" width="24" height="10" rx="5" fill="url(#gGold)" stroke="#8a5b33" stroke-width="2"/><path d="M188 150C167 127 178 111 188 119C198 111 209 127 188 150Z" fill="url(#gWeapon)" stroke="#c7649b" stroke-width="2.2"/><circle cx="180" cy="145" r="5" fill="#fff6cb"/><circle cx="196" cy="145" r="5" fill="#fff6cb"/>`;
+  } else {
+    armWeapon += `<rect x="182" y="160" width="12" height="74" rx="6" fill="#986742" stroke="#6c4932" stroke-width="2"/><path d="M176 160Q188 125 200 160Q188 171 176 160Z" fill="url(#gWeapon)" stroke="#73536d" stroke-width="2.4"/><path d="M174 159Q188 140 202 159" stroke="#fff6d5" stroke-width="3" fill="none"/><rect x="173" y="196" width="30" height="10" rx="5" fill="url(#gGold)" stroke="#8a5b33" stroke-width="2"/><circle cx="188" cy="176" r="6" fill="#fff4d0" opacity=".9"/>`;
+  }
   armWeapon += `</g>`;
+
   const headImg = `<image href="${fairyHeroSrc(r)}" x="22" y="18" width="203" height="286" preserveAspectRatio="xMidYMid meet"/>`;
-  const body = `${defs}<g>${backMarkup}${bag}${headImg}${clothMarkup}${hatMarkup}</g>`;
+  const body = `${defs}<g>${backMarkup}${headImg}${clothMarkup}${hatMarkup}${bag}</g>`;
   const arm = `${defs}${armWeapon}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="320" viewBox="0 0 246 320">${part==='arm'?arm:body+(part==='all'?arm:'')}</svg>`;
 }
