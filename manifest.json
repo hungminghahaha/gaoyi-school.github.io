@@ -1,0 +1,24 @@
+{
+  "name": "高毅學習樂園",
+  "short_name": "高毅學習樂園",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8e9",
+  "theme_color": "#684292",
+  "icons": [
+    {
+      "src": "./assets/asset-191eb82763140db8ea0d.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/asset-40679cb8c008f960d561.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
