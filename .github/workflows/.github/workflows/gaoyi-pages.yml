@@ -1,0 +1,52 @@
+name: Gaoyi Pages Auto Version
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '.github/workflows/gaoyi-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: gaoyi-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Calculate deployment version
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=$(git log --first-parent --diff-filter=A --format=%H -- .github/workflows/gaoyi-pages.yml | tail -n 1)
+          test -n "$baseline"
+          count=$(git rev-list --first-parent --count "$baseline..HEAD" -- index.html)
+          export GAOYI_VERSION="5.4.$((8 + count))"
+          mkdir -p _site
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          source = Path('index.html').read_text(encoding='utf-8')
+          version = os.environ['GAOYI_VERSION']
+          source, count = re.subn(r'(<meta name="gaoyi-version" content=")[0-9]+\.[0-9]+\.[0-9]+(">)', lambda m: m[1]+version+m[2], source)
+          if count != 1:
+              raise SystemExit('Expected exactly one gaoyi-version meta tag')
+          Path('_site/index.html').write_text(source, encoding='utf-8')
+          print('Published version V'+version)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: '_site'
+      - uses: actions/deploy-pages@v4
+        id: deployment
